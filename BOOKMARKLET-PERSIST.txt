@@ -1,0 +1,53 @@
+═══════════════════════════════════════════════════════════════════════════════
+CAPTURE BOOKMARKLET - PERSISTS ACROSS PAGES
+═══════════════════════════════════════════════════════════════════════════════
+
+HOW TO USE:
+1. Create a new bookmark in your browser
+2. Name it "CAPTURE"
+3. Paste the code below as the URL
+4. Click the bookmark on EVERY page you navigate to
+5. Your data automatically restores from the previous page!
+
+═══════════════════════════════════════════════════════════════════════════════
+OPTION 1: Load from your local server (if running server.js)
+═══════════════════════════════════════════════════════════════════════════════
+
+javascript:(function(){var s=document.createElement('script');s.src='http://localhost:3000/main.js';document.head.appendChild(s);})();
+
+═══════════════════════════════════════════════════════════════════════════════
+OPTION 2: Inline bookmarklet (no server needed, paste in console)
+═══════════════════════════════════════════════════════════════════════════════
+
+Just paste the contents of main.js into the console on each page.
+Data persists via window.name - it will auto-restore when you paste again!
+
+═══════════════════════════════════════════════════════════════════════════════
+TIPS:
+═══════════════════════════════════════════════════════════════════════════════
+
+• Data is saved to window.name every 3 seconds
+• Data survives navigation within the same browser TAB
+• When you navigate, just re-run the script - data auto-restores!
+• Use CAPTURE.stats() to verify your data was restored
+• Use CAPTURE.zip() to download everything before closing the tab
+
+═══════════════════════════════════════════════════════════════════════════════
+FOR TAMPERMONKEY/GREASEMONKEY (auto-runs on every page):
+═══════════════════════════════════════════════════════════════════════════════
+
+// ==UserScript==
+// @name         CAPTURE Auto-Run
+// @namespace    http://tampermonkey.net/
+// @version      1.0
+// @description  Auto-run CAPTURE on wewillwrite.com
+// @match        *://*.wewillwrite.com/*
+// @grant        none
+// @run-at       document-start
+// ==/UserScript==
+
+(function() {
+    'use strict';
+    // Paste the entire main.js content here
+})();
+

@@ -1,0 +1,59 @@
+WEWILLWRITE EXPLOIT TOOLKIT
+============================
+
+📌 BOOKMARKLET (copy this entire line, create new bookmark, paste as URL):
+
+javascript:(function(){var W={socket:null,ws:null,state:{},participantId:null,init:function(){console.log("WWW Exploit Ready!");this._findSocket();this._hookWS();try{var m=JSON.parse(localStorage.matchToken||"{}");this.pin=m.pin;console.log("PIN:"+this.pin)}catch(e){}window.WWW=this},_findSocket:function(){var self=this;for(var k of Object.keys(window)){var v=window[k];if(v&&v.emit&&v.on){this.socket=v;this._hook(v);break}}},_hook:function(s){if(s.__h)return;s.__h=1;var self=this;var e=s.emit.bind(s);s.emit=function(ev){console.log("[OUT]"+ev,arguments);return e.apply(s,arguments)};if(s.onAny)s.onAny(function(ev,a){console.log("[IN]"+ev,a);if(ev==="participant.overrideState"&&a){self.participantId=a.id;self.state=a.state}});this.origEmit=e},_hookWS:function(){var self=this;var O=WebSocket;window.WebSocket=function(u,p){var w=p?new O(u,p):new O(u);if(/socket\.io/i.test(u)){self.ws=w;var os=w.send.bind(w);w.send=function(d){console.log("[WS]",d);return os(d)};self.origSend=os}return w}},emit:function(ev,d,cb){if(this.socket&&this.socket.emit)this.socket.emit(ev,d,cb||function(){});else if(this.ws&&this.ws.readyState===1)this.ws.send("42"+JSON.stringify([ev,d]))},text:function(t){t=t||"a ".repeat(500000);this.emit("server.submitText",{text:t},function(r){console.log("Response:",r)});console.log("Sent text with "+t.split(" ").length+" words!")},words:function(n){n=n||1000000;var bigText="word ".repeat(n);this.emit("server.submitText",{text:bigText});console.log("Sent "+n+" words!")},vote:function(t,x){var id=t||this.participantId;x=x||1;for(var i=0;i<x;i++){this.emit("participant.vote",{participantId:id,id:id,vote:id});this.emit("server.submitVote",{participantId:id,vote:id})}console.log("Voted "+x+"x")},voteSpam:function(x){this.vote(null,x||100)},win:function(){this.emit("server.setWinner",{id:this.participantId,winner:this.participantId});console.log("Win sent!")},setName:function(n){this.emit("participant.updateState",{id:this.participantId,state:{name:n}})},autoVote:function(on){if(this._av)clearInterval(this._av);if(on!==false){var self=this;this._av=setInterval(function(){self.vote()},1000);console.log("Auto-vote ON")}},autoWords:function(on){if(this._aw)clearInterval(this._aw);if(on!==false){var c=0;var self=this;this._aw=setInterval(function(){c+=10000;self.words(c)},500);console.log("Auto-words ON")}},stop:function(){clearInterval(this._av);clearInterval(this._aw);this._av=null;this._aw=null;console.log("Stopped all")},help:function(){console.log("WWW.text('your text') - Submit text | WWW.words(1000000) - Fake 1M words | WWW.vote() - Vote self | WWW.voteSpam(100) - 100 votes | WWW.autoVote() - Auto | WWW.autoWords() - Auto | WWW.stop() - Stop all")}};W.init()})()
+
+
+============================
+HOW TO USE:
+============================
+
+1. Go to join.wewillwrite.com
+2. Enter PIN and join the game
+3. Open DevTools (F12) → Console
+4. Paste the bookmarklet code above OR run exploit.js
+5. Type WWW.help() to see all commands
+
+============================
+QUICK COMMANDS:
+============================
+
+WWW.words(1000000)    → Show 1 million words typed
+WWW.autoWords()       → Keep increasing word count automatically
+WWW.vote()            → Vote for yourself
+WWW.voteSpam(100)     → Vote 100 times for yourself
+WWW.autoVote()        → Auto-vote every second
+WWW.win()             → Try to set yourself as winner
+WWW.setName("👑KING") → Change your display name
+WWW.becomeHost()      → Try to become the host
+
+============================
+STOP AUTO FEATURES:
+============================
+
+WWW.autoVote(false)   → Stop auto voting
+WWW.autoWords(false)  → Stop auto word count
+
+============================
+ADVANCED:
+============================
+
+WWW.emit("eventName", {data})  → Send any Socket.IO event
+WWW.raw("42[\"event\",{}]")    → Send raw WebSocket packet
+WWW.state                      → View your current game state
+WWW.participantId              → Your unique ID in the game
+WWW.socket                     → Direct access to Socket.IO
+
+============================
+NOTES:
+============================
+
+⚠️ Server-side validation may block some exploits
+⚠️ Word count exploit depends on how the game tracks typing
+⚠️ Vote spam may be rate-limited
+⚠️ Use for educational purposes / testing only
+
+The capture tool (main.js) will help you discover more 
+event names by watching real game traffic!

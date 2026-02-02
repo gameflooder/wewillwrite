@@ -1,0 +1,328 @@
+[
+  {
+    "time": "2026-01-14T04:36:18.010Z",
+    "type": "fetch",
+    "method": "GET",
+    "requestHeaders": {},
+    "requestBody": null,
+    "status": 200,
+    "statusText": "",
+    "responseHeaders": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "245",
+      "content-type": "application/json",
+      "date": "Wed, 14 Jan 2026 04:36:18 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "sfo1::iad1::kpmb6-1768365378455-7e4c081702e4"
+    },
+    "duration": 225,
+    "responseBody": "{\"type\":\"success\",\"status\":200,\"data\":\"[{\\\"form\\\":1},{\\\"id\\\":2,\\\"valid\\\":3,\\\"posted\\\":3,\\\"errors\\\":4,\\\"data\\\":5,\\\"message\\\":3},\\\"hmxemg\\\",true,{},{\\\"digit_0\\\":6,\\\"digit_1\\\":7,\\\"digit_2\\\":8,\\\"digit_3\\\":7,\\\"digit_4\\\":9,\\\"digit_5\\\":10},8,0,2,9,7]\"}",
+    "responseJson": {
+      "type": "success",
+      "status": 200,
+      "data": "[{\"form\":1},{\"id\":2,\"valid\":3,\"posted\":3,\"errors\":4,\"data\":5,\"message\":3},\"hmxemg\",true,{},{\"digit_0\":6,\"digit_1\":7,\"digit_2\":8,\"digit_3\":7,\"digit_4\":9,\"digit_5\":10},8,0,2,9,7]"
+    }
+  },
+  {
+    "time": "2026-01-14T04:36:18.237Z",
+    "type": "fetch",
+    "url": "https://join.wewillwrite.com/__data.json?x-sveltekit-trailing-slash=1&x-sveltekit-invalidated=01",
+    "method": "GET",
+    "requestHeaders": {},
+    "status": 200,
+    "statusText": "",
+    "responseHeaders": {
+      "age": "0",
+      "cache-control": "private, no-store",
+      "content-length": "150",
+      "content-type": "application/json",
+      "date": "Wed, 14 Jan 2026 04:36:18 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "sfo1::iad1::gn4tb-1768365378677-e8238a33df66"
+    },
+    "duration": 139,
+    "responseBody": "{\"type\":\"data\",\"nodes\":[{\"type\":\"skip\"},{\"type\":\"data\",\"data\":[{\"inspect\":1,\"simulator\":1},false],\"uses\":{\"search_params\":[\"inspect\",\"simulator\"]}}]}\n",
+    "responseJson": {
+      "type": "data",
+      "nodes": [
+        {
+          "type": "skip"
+        },
+        {
+          "type": "data",
+          "data": [
+            {
+              "inspect": 1,
+              "simulator": 1
+            },
+            false
+          ],
+          "uses": {
+            "search_params": [
+              "inspect",
+              "simulator"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-01-14T04:36:18.236Z",
+    "type": "fetch",
+    "url": "https://server07.wewillwrite.com/match/identify",
+    "method": "POST",
+    "requestHeaders": {
+      "content-type": "application/json"
+    },
+    "requestBody": {
+      "pin": "802097",
+      "deviceToken": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NjgyODA3NDgsImF1ZCI6Imh0dHBzOi8vc2VydmVyLndld2lsbHdyaXRlLmNvbSIsImlzcyI6Imh0dHBzOi8vc2VydmVyLndld2lsbHdyaXRlLmNvbSIsInN1YiI6IjUwZmEwNTExLWRiMTYtNGNjZi04ZjUzLWI3YzBlMTZmNGZkMiIsImp0aSI6IjcwZTFkYjM5LWI0MmQtNGI3Zi05ZmM4LWQxODA5NWNhYWI0ZSJ9.YABESo-BcKgGZaX_BeFvh6GD2GpuMj_fH92sKKpmgmUtGHqN8pXq3gTkynVsCc4dj8I4pQ3_7C0SyGHaoI9ZzA"
+    },
+    "status": 404,
+    "statusText": "Not Found",
+    "responseHeaders": {
+      "content-length": "91",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "duration": 607,
+    "responseBody": "{\"requestId\":\"af6b4ea0-891e-47b9-b515-7e8673dfbc02\",\"statusCode\":404,\"message\":\"Not Found\"}",
+    "responseJson": {
+      "requestId": "af6b4ea0-891e-47b9-b515-7e8673dfbc02",
+      "statusCode": 404,
+      "message": "Not Found"
+    }
+  },
+  {
+    "time": "2026-01-14T04:36:22.184Z",
+    "type": "fetch",
+    "method": "GET",
+    "requestHeaders": {},
+    "requestBody": null,
+    "status": 200,
+    "statusText": "",
+    "responseHeaders": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-encoding": "br",
+      "content-type": "application/json",
+      "date": "Wed, 14 Jan 2026 04:36:22 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "sfo1::iad1::5bd6w-1768365382627-3e706c6eff4d"
+    },
+    "duration": 187,
+    "responseBody": "{\"type\":\"success\",\"status\":200,\"data\":\"[{\\\"form\\\":1},{\\\"id\\\":2,\\\"valid\\\":3,\\\"posted\\\":3,\\\"errors\\\":4,\\\"data\\\":5,\\\"message\\\":9},\\\"149qefu\\\",true,{},{\\\"pin\\\":6,\\\"givenName\\\":7,\\\"familyName\\\":7,\\\"deviceToken\\\":8},\\\"802097\\\",\\\"eee\\\",\\\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NjgyODA3NDgsImF1ZCI6Imh0dHBzOi8vc2VydmVyLndld2lsbHdyaXRlLmNvbSIsImlzcyI6Imh0dHBzOi8vc2VydmVyLndld2lsbHdyaXRlLmNvbSIsInN1YiI6IjUwZmEwNTExLWRiMTYtNGNjZi04ZjUzLWI3YzBlMTZmNGZkMiIsImp0aSI6IjcwZTFkYjM5LWI0MmQtNGI3Zi05ZmM4LWQxODA5NWNhYWI0ZSJ9.YABESo-BcKgGZaX_BeFvh6GD2GpuMj_fH92sKKpmgmUtGHqN8pXq3gTkynVsCc4dj8I4pQ3_7C0SyGHaoI9ZzA\\\",{\\\"pin\\\":6,\\\"matchToken\\\":10,\\\"matchTokenExpiresAt\\\":11,\\\"deviceToken\\\":8},\\\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJkZXZpY2VJZCI6IjUwZmEwNTExLWRiMTYtNGNjZi04ZjUzLWI3YzBlMTZmNGZkMiIsInBpbiI6IjgwMjA5NyIsInJvbGUiOiJwYXJ0aWNpcGFudCIsImVudiI6InByb2R1Y3Rpb24iLCJpYXQiOjE3NjgzNjUzODIsImV4cCI6MTc2ODQwODU4MiwiYXVkIjoiaHR0cHM6Ly9zZXJ2ZXIud2V3aWxsd3JpdGUuY29tIiwiaXNzIjoiaHR0cHM6Ly9zZXJ2ZXIud2V3aWxsd3JpdGUuY29tIiwic3ViIjoiNTBmYTA1MTEtZGIxNi00Y2NmLThmNTMtYjdjMGUxNmY0ZmQyIn0.kmnS126ddAnjkscm8y6yGFFCqDIodXg_tex56HnsOiKLZFoKjMFCQOoyt29Q0ML61OqdeoSx_NY9HxBT6d2yLg\\\",1768408582]\"}",
+    "responseJson": {
+      "type": "success",
+      "status": 200,
+      "data": "[{\"form\":1},{\"id\":2,\"valid\":3,\"posted\":3,\"errors\":4,\"data\":5,\"message\":9},\"149qefu\",true,{},{\"pin\":6,\"givenName\":7,\"familyName\":7,\"deviceToken\":8},\"802097\",\"eee\",\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NjgyODA3NDgsImF1ZCI6Imh0dHBzOi8vc2VydmVyLndld2lsbHdyaXRlLmNvbSIsImlzcyI6Imh0dHBzOi8vc2VydmVyLndld2lsbHdyaXRlLmNvbSIsInN1YiI6IjUwZmEwNTExLWRiMTYtNGNjZi04ZjUzLWI3YzBlMTZmNGZkMiIsImp0aSI6IjcwZTFkYjM5LWI0MmQtNGI3Zi05ZmM4LWQxODA5NWNhYWI0ZSJ9.YABESo-BcKgGZaX_BeFvh6GD2GpuMj_fH92sKKpmgmUtGHqN8pXq3gTkynVsCc4dj8I4pQ3_7C0SyGHaoI9ZzA\",{\"pin\":6,\"matchToken\":10,\"matchTokenExpiresAt\":11,\"deviceToken\":8},\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJkZXZpY2VJZCI6IjUwZmEwNTExLWRiMTYtNGNjZi04ZjUzLWI3YzBlMTZmNGZkMiIsInBpbiI6IjgwMjA5NyIsInJvbGUiOiJwYXJ0aWNpcGFudCIsImVudiI6InByb2R1Y3Rpb24iLCJpYXQiOjE3NjgzNjUzODIsImV4cCI6MTc2ODQwODU4MiwiYXVkIjoiaHR0cHM6Ly9zZXJ2ZXIud2V3aWxsd3JpdGUuY29tIiwiaXNzIjoiaHR0cHM6Ly9zZXJ2ZXIud2V3aWxsd3JpdGUuY29tIiwic3ViIjoiNTBmYTA1MTEtZGIxNi00Y2NmLThmNTMtYjdjMGUxNmY0ZmQyIn0.kmnS126ddAnjkscm8y6yGFFCqDIodXg_tex56HnsOiKLZFoKjMFCQOoyt29Q0ML61OqdeoSx_NY9HxBT6d2yLg\",1768408582]"
+    }
+  },
+  {
+    "time": "2026-01-14T04:36:22.374Z",
+    "type": "fetch",
+    "url": "https://join.wewillwrite.com/__data.json?x-sveltekit-trailing-slash=1&x-sveltekit-invalidated=01",
+    "method": "GET",
+    "requestHeaders": {},
+    "status": 200,
+    "statusText": "",
+    "responseHeaders": {
+      "age": "0",
+      "cache-control": "private, no-store",
+      "content-length": "150",
+      "content-type": "application/json",
+      "date": "Wed, 14 Jan 2026 04:36:22 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "sfo1::iad1::pksqm-1768365382819-d147b2633904"
+    },
+    "duration": 148,
+    "responseBody": "{\"type\":\"data\",\"nodes\":[{\"type\":\"skip\"},{\"type\":\"data\",\"data\":[{\"inspect\":1,\"simulator\":1},false],\"uses\":{\"search_params\":[\"inspect\",\"simulator\"]}}]}\n",
+    "responseJson": {
+      "type": "data",
+      "nodes": [
+        {
+          "type": "skip"
+        },
+        {
+          "type": "data",
+          "data": [
+            {
+              "inspect": 1,
+              "simulator": 1
+            },
+            false
+          ],
+          "uses": {
+            "search_params": [
+              "inspect",
+              "simulator"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-01-14T04:36:23.775Z",
+    "type": "xhr",
+    "url": "https://server07.wewillwrite.com:443/socket.io/?EIO=4&transport=polling&t=j3asfbcz",
+    "method": "GET",
+    "requestHeaders": {
+      "Accept": "*/*"
+    },
+    "requestBody": null,
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-length": "118",
+      "content-type": "text/plain; charset=UTF-8"
+    },
+    "duration": 86,
+    "responseBody": "0{\"sid\":\"CCYiLfs_BhWGkRW7AbWU\",\"upgrades\":[\"websocket\"],\"pingInterval\":25000,\"pingTimeout\":20000,\"maxPayload\":1000000}"
+  },
+  {
+    "time": "2026-01-14T04:36:23.860Z",
+    "type": "xhr",
+    "url": "https://server07.wewillwrite.com:443/socket.io/?EIO=4&transport=polling&t=j3aus8eo&sid=CCYiLfs_BhWGkRW7AbWU",
+    "method": "POST",
+    "requestHeaders": {
+      "Content-type": "text/plain;charset=UTF-8",
+      "Accept": "*/*"
+    },
+    "requestBody": "40{\"matchToken\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJkZXZpY2VJZCI6IjUwZmEwNTExLWRiMTYtNGNjZi04ZjUzLWI3YzBlMTZmNGZkMiIsInBpbiI6IjgwMjA5NyIsInJvbGUiOiJwYXJ0aWNpcGFudCIsImVudiI6InByb2R1Y3Rpb24iLCJpYXQiOjE3NjgzNjUzODIsImV4cCI6MTc2ODQwODU4MiwiYXVkIjoiaHR0cHM6Ly9zZXJ2ZXIud2V3aWxsd3JpdGUuY29tIiwiaXNzIjoiaHR0cHM6Ly9zZXJ2ZXIud2V3aWxsd3JpdGUuY29tIiwic3ViIjoiNTBmYTA1MTEtZGIxNi00Y2NmLThmNTMtYjdjMGUxNmY0ZmQyIn0.kmnS126ddAnjkscm8y6yGFFCqDIodXg_tex56HnsOiKLZFoKjMFCQOoyt29Q0ML61OqdeoSx_NY9HxBT6d2yLg\",\"deviceToken\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NjgyODA3NDgsImF1ZCI6Imh0dHBzOi8vc2VydmVyLndld2lsbHdyaXRlLmNvbSIsImlzcyI6Imh0dHBzOi8vc2VydmVyLndld2lsbHdyaXRlLmNvbSIsInN1YiI6IjUwZmEwNTExLWRiMTYtNGNjZi04ZjUzLWI3YzBlMTZmNGZkMiIsImp0aSI6IjcwZTFkYjM5LWI0MmQtNGI3Zi05ZmM4LWQxODA5NWNhYWI0ZSJ9.YABESo-BcKgGZaX_BeFvh6GD2GpuMj_fH92sKKpmgmUtGHqN8pXq3gTkynVsCc4dj8I4pQ3_7C0SyGHaoI9ZzA\"}",
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-length": "2",
+      "content-type": "text/html"
+    },
+    "duration": 83,
+    "responseBody": "ok"
+  },
+  {
+    "time": "2026-01-14T04:36:23.861Z",
+    "type": "xhr",
+    "url": "https://server07.wewillwrite.com:443/socket.io/?EIO=4&transport=polling&t=j3aut8iu&sid=CCYiLfs_BhWGkRW7AbWU",
+    "method": "GET",
+    "requestHeaders": {
+      "Accept": "*/*"
+    },
+    "requestBody": null,
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-length": "309",
+      "content-type": "text/plain; charset=UTF-8"
+    },
+    "duration": 182,
+    "responseBody": "40{\"sid\":\"2hUSF8KduBCWKqLyAbWV\"}\u001e4221362665[\"participant.overrideState\",{\"id\":\"5fab5cee-2fe0-4503-b9e0-460937cf50cc\",\"state\":{\"phase\":\"waiting in lobby\",\"simulator\":false,\"name\":\"Eee Eee\"}}]\u001e4221362666[\"participant.setSessionState\",{\"id\":\"c3e3fc59-fc2a-4800-a054-87c36ebc2001\",\"state\":{\"hostConnected\":true}}]"
+  },
+  {
+    "time": "2026-01-14T04:36:24.041Z",
+    "type": "xhr",
+    "url": "https://server07.wewillwrite.com:443/socket.io/?EIO=4&transport=polling&t=j3azt5q8&sid=CCYiLfs_BhWGkRW7AbWU",
+    "method": "POST",
+    "requestHeaders": {
+      "Content-type": "text/plain;charset=UTF-8",
+      "Accept": "*/*"
+    },
+    "requestBody": "4321362665[{\"status\":\"ok\"}]",
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-length": "2",
+      "content-type": "text/html"
+    },
+    "duration": 155,
+    "responseBody": "ok"
+  },
+  {
+    "time": "2026-01-14T04:36:24.196Z",
+    "type": "xhr",
+    "url": "https://server07.wewillwrite.com:443/socket.io/?EIO=4&transport=polling&t=j3b44bqx&sid=CCYiLfs_BhWGkRW7AbWU",
+    "method": "POST",
+    "requestHeaders": {
+      "Content-type": "text/plain;charset=UTF-8",
+      "Accept": "*/*"
+    },
+    "requestBody": "4321362666[{\"status\":\"ok\"}]\u001e420[\"server.requestParticipantState\",{\"id\":\"b18a9e76-1145-49f5-a4bd-e35b61515e0e\"}]",
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-length": "2",
+      "content-type": "text/html"
+    },
+    "duration": 79,
+    "responseBody": "ok"
+  },
+  {
+    "time": "2026-01-14T04:36:24.041Z",
+    "type": "xhr",
+    "url": "https://server07.wewillwrite.com:443/socket.io/?EIO=4&transport=polling&t=j3aztgxd&sid=CCYiLfs_BhWGkRW7AbWU",
+    "method": "GET",
+    "requestHeaders": {
+      "Accept": "*/*"
+    },
+    "requestBody": null,
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-length": "157",
+      "content-type": "text/plain; charset=UTF-8"
+    },
+    "duration": 235,
+    "responseBody": "4221362667[\"participant.overrideState\",{\"id\":\"c9ed214b-306d-43bc-8f50-6bbf6d69fccf\",\"state\":{\"phase\":\"waiting in lobby\",\"simulator\":false,\"name\":\"Eee Eee\"}}]"
+  },
+  {
+    "time": "2026-01-14T04:36:24.276Z",
+    "type": "xhr",
+    "url": "https://server07.wewillwrite.com:443/socket.io/?EIO=4&transport=polling&t=j3b6ccoq&sid=CCYiLfs_BhWGkRW7AbWU",
+    "method": "GET",
+    "requestHeaders": {
+      "Accept": "*/*"
+    },
+    "requestBody": null,
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-length": "20",
+      "content-type": "text/plain; charset=UTF-8"
+    },
+    "duration": 80,
+    "responseBody": "430[{\"status\":\"ok\"}]"
+  },
+  {
+    "time": "2026-01-14T04:36:24.276Z",
+    "type": "xhr",
+    "url": "https://server07.wewillwrite.com:443/socket.io/?EIO=4&transport=polling&t=j3b6cn0a&sid=CCYiLfs_BhWGkRW7AbWU",
+    "method": "POST",
+    "requestHeaders": {
+      "Content-type": "text/plain;charset=UTF-8",
+      "Accept": "*/*"
+    },
+    "requestBody": "4321362667[{\"status\":\"ok\"}]",
+    "status": 200,
+    "statusText": "OK",
+    "responseHeaders": {
+      "cache-control": "no-store",
+      "content-length": "2",
+      "content-type": "text/html"
+    },
+    "duration": 84,
+    "responseBody": "ok"
+  }
+]

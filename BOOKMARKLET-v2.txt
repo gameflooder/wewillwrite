@@ -1,0 +1,25 @@
+================================================================================
+                    WeWillWrite Toolkit - BOOKMARKLET v2
+================================================================================
+
+COPY THIS ENTIRE LINE (it's one long line):
+
+javascript:(function(){var W={captured:{texts:[],votes:[],states:[],events:[]},socket:null};function gT(){var s=['textarea','textarea[maxlength="1650"]','main textarea'];for(var i=0;i<s.length;i++){var e=document.querySelector(s[i]);if(e)return e}return null}function tI(t,v){var n=Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype,'value').set;n.call(t,v);t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}W.lorem=function(c){c=c||100;var w='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum'.split(' ');var r=[];for(var i=0;i<c;i++)r.push(w[i%w.length]);return r.join(' ')};W.paste=function(t){var a=gT();if(!a){console.error('No textarea!');return false}a.focus();tI(a,t);console.log('Pasted',t.split(/\s+/).length,'words');return true};W.spam=function(n,w,d){n=n||10;w=w||500;d=d||1500;var c=0;var t=setInterval(function(){if(c>=n){clearInterval(t);console.log('Done!');return}W.paste(W.lorem(w));c++;console.log(c+'/'+n)},d);return t};window.WWW=W;alert('WWW Toolkit loaded!\\n\\nCommands:\\nWWW.paste(WWW.lorem(500))\\nWWW.spam(10,500)')})();
+
+
+================================================================================
+                              HOW TO USE
+================================================================================
+
+1. Create a new bookmark in your browser
+2. Name it "WWW Toolkit" 
+3. Paste the javascript: line above as the URL
+4. Go to join.wewillwrite.com and join a game
+5. When in the WRITING PHASE, click the bookmark
+6. Open browser console (F12) and run:
+
+   WWW.paste(WWW.lorem(500))     // Instant 500 words
+   WWW.spam(10, 500)             // 10 pastes of 500 words each
+   WWW.spam(5, 300, 2000)        // 5 pastes, 300 words, 2 sec delay
+
+================================================================================

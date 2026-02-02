@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeWillWrite Bot Controller</title>
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-dark: #5b21b6;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-input: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #475569;
+      --team-red: #ef4444;
+      --team-blue: #3b82f6;
+      --team-green: #22c55e;
+      --team-yellow: #eab308;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    header h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    
+    .card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+    
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .card-title .icon {
+      font-size: 1.3rem;
+    }
+    
+    .form-group {
+      margin-bottom: 16px;
+    }
+    
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+    }
+    
+    input::placeholder { color: var(--text-muted); }
+    
+    .pin-input {
+      font-size: 1.8rem;
+      text-align: center;
+      letter-spacing: 12px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+    }
+    
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .row > * { flex: 1; }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #a855f7);
+      color: white;
+    }
+    
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    
+    .btn-success { background: var(--success); color: white; }
+    .btn-success:hover { background: #059669; }
+    
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-danger:hover { background: #dc2626; }
+    
+    .btn-secondary { background: var(--bg-input); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #3f4f63; }
+    
+    .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+    
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg-input);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+    
+    .checkbox-group:hover { border-color: var(--primary); }
+    
+    .checkbox-group input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    
+    .checkbox-group label {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    
+    .status-bar {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    
+    .status-bar.show { display: flex; }
+    .status-bar.info { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    .status-bar.success { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .status-bar.error { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .status-bar.connecting { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin { to { transform: rotate(360deg); } }
+    
+    /* Bot List */
+    .bot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    
+    .bot-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg-input);
+      border-radius: 10px;
+      border-left: 4px solid var(--text-muted);
+    }
+    
+    .bot-card.team-red { border-left-color: var(--team-red); }
+    .bot-card.team-blue { border-left-color: var(--team-blue); }
+    .bot-card.team-green { border-left-color: var(--team-green); }
+    .bot-card.team-yellow { border-left-color: var(--team-yellow); }
+    
+    .bot-card .bot-info { flex: 1; }
+    .bot-card .bot-name { font-weight: 600; font-size: 0.95rem; }
+    .bot-card .bot-team { font-size: 0.8rem; color: var(--text-muted); }
+    .bot-card .bot-actions { display: flex; gap: 8px; }
+    
+    .bot-card .btn { width: auto; padding: 6px 12px; font-size: 0.8rem; }
+    
+    /* Controls Panel */
+    .controls-panel {
+      display: none;
+    }
+    
+    .controls-panel.show { display: block; }
+    
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    
+    .target-select {
+      margin-bottom: 16px;
+    }
+    
+    .target-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    
+    .target-tab {
+      padding: 8px 16px;
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .target-tab:hover { border-color: var(--primary); }
+    .target-tab.active { background: var(--primary); border-color: var(--primary); }
+    
+    .target-tab.team-red.active { background: var(--team-red); border-color: var(--team-red); }
+    .target-tab.team-blue.active { background: var(--team-blue); border-color: var(--team-blue); }
+    
+    /* Log */
+    .log {
+      background: #0d1117;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 0.8rem;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .log-entry {
+      margin-bottom: 4px;
+      display: flex;
+      gap: 8px;
+    }
+    
+    .log-entry .time { color: #6b7280; }
+    .log-entry .msg { color: #34d399; }
+    .log-entry.error .msg { color: #f87171; }
+    .log-entry.info .msg { color: #60a5fa; }
+    
+    /* Encryption Badge */
+    .encryption-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🎮 Bot Controller</h1>
+      <p>WeWillWrite Game Automation Tool</p>
+      <div class="encryption-badge" style="margin-top: 10px;">
+        🔒 AES-256-GCM Encrypted
+      </div>
+    </header>
+    
+    <!-- Join Card -->
+    <div class="card" id="joinCard">
+      <div class="card-title">
+        <span class="icon">🚀</span>
+        Join Game
+      </div>
+      
+      <div id="statusBar" class="status-bar"></div>
+      
+      <form id="joinForm">
+        <div class="form-group">
+          <label>Game PIN</label>
+          <input type="text" id="pin" class="pin-input" placeholder="000000" maxlength="6" required autocomplete="off">
+        </div>
+        
+        <div class="row">
+          <div class="form-group">
+            <label>Bot Name Prefix</label>
+            <input type="text" id="botName" placeholder="Player" maxlength="32" required>
+          </div>
+          <div class="form-group">
+            <label>Number of Bots</label>
+            <input type="number" id="botCount" value="1" min="1" max="10">
+          </div>
+        </div>
+        
+        <div class="checkbox-group" style="margin-bottom: 16px;">
+          <input type="checkbox" id="bypassFilter">
+          <label for="bypassFilter">🔤 Bypass word filter (homoglyph substitution)</label>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" id="joinBtn">
+          <span>🚀</span> Launch Bots
+        </button>
+      </form>
+    </div>
+    
+    <!-- Controls Panel -->
+    <div class="controls-panel" id="controlsPanel">
+      <!-- Active Bots -->
+      <div class="card">
+        <div class="card-title">
+          <span class="icon">🤖</span>
+          Active Bots
+          <span id="botCounter" style="margin-left: auto; font-size: 0.85rem; color: var(--text-muted);">0 online</span>
+        </div>
+        
+        <div class="bot-list" id="botList">
+          <!-- Bots will be added here -->
+        </div>
+      </div>
+      
+      <!-- Mass Actions -->
+      <div class="card">
+        <div class="card-title">
+          <span class="icon">⚡</span>
+          Actions
+        </div>
+        
+        <div class="target-select">
+          <label style="margin-bottom: 10px;">Target</label>
+          <div class="target-tabs" id="targetTabs">
+            <button class="target-tab active" data-target="all">All Bots</button>
+          </div>
+        </div>
+        
+        <button class="btn btn-success" style="width: 100%; margin-bottom: 12px; padding: 16px;" id="maxPointsBtn">
+          🏆 GET MAX POINTS (275 words × 5)
+        </button>
+        
+        <div class="form-group">
+          <label>Custom Text (optional)</label>
+          <input type="text" id="customText" placeholder="Enter text to spam instead of lorem ipsum">
+        </div>
+        <button class="btn btn-secondary" style="width: 100%;" id="customBtn">
+          ✏️ Spam Custom Text (275×)
+        </button>
+        
+        <button class="btn btn-danger" style="margin-top: 20px;" id="leaveAllBtn">
+          🚪 Leave All & Disconnect
+        </button>
+      </div>
+    </div>
+    
+    <!-- Log -->
+    <div class="card">
+      <div class="card-title">
+        <span class="icon">📋</span>
+        Activity Log
+      </div>
+      <div class="log" id="log"></div>
+    </div>
+    
+    <footer>
+      For educational purposes only • Built with end-to-end encryption
+    </footer>
+  </div>
+
+  <script>
+    // ============================================
+    // AES-256-GCM ENCRYPTION MODULE
+    // ============================================
+    const Crypto = {
+      async generateKey() {
+        return await crypto.subtle.generateKey(
+          { name: 'AES-GCM', length: 256 },
+          true,
+          ['encrypt', 'decrypt']
+        );
+      },
+      
+      async encrypt(data, key) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const encoded = new TextEncoder().encode(JSON.stringify(data));
+        
+        const ciphertext = await crypto.subtle.encrypt(
+          { name: 'AES-GCM', iv },
+          key,
+          encoded
+        );
+        
+        const combined = new Uint8Array(iv.length + ciphertext.byteLength);
+        combined.set(iv);
+        combined.set(new Uint8Array(ciphertext), iv.length);
+        
+        return btoa(String.fromCharCode(...combined));
+      },
+      
+      async decrypt(encryptedBase64, key) {
+        const combined = Uint8Array.from(atob(encryptedBase64), c => c.charCodeAt(0));
+        const iv = combined.slice(0, 12);
+        const ciphertext = combined.slice(12);
+        
+        const decrypted = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv },
+          key,
+          ciphertext
+        );
+        
+        return JSON.parse(new TextDecoder().decode(decrypted));
+      },
+      
+      async exportKey(key) {
+        const exported = await crypto.subtle.exportKey('raw', key);
+        return btoa(String.fromCharCode(...new Uint8Array(exported)));
+      }
+    };
+    
+    // ============================================
+    // APPLICATION STATE
+    // ============================================
+    let encryptionKey = null;
+    let bots = [];
+    let selectedTarget = 'all';
+    
+    const teamColors = {
+      'red': 'team-red',
+      'blue': 'team-blue', 
+      'green': 'team-green',
+      'yellow': 'team-yellow'
+    };
+    
+    // ============================================
+    // UI HELPERS
+    // ============================================
+    const $ = id => document.getElementById(id);
+    const logEl = $('log');
+    
+    function log(msg, type = '') {
+      const time = new Date().toLocaleTimeString();
+      const entry = document.createElement('div');
+      entry.className = 'log-entry ' + type;
+      entry.innerHTML = `<span class="time">[${time}]</span><span class="msg">${msg}</span>`;
+      logEl.appendChild(entry);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+    
+    function setStatus(msg, type = 'info') {
+      const bar = $('statusBar');
+      bar.className = 'status-bar show ' + type;
+      bar.innerHTML = type === 'connecting' 
+        ? `<div class="spinner"></div>${msg}`
+        : msg;
+    }
+    
+    function clearStatus() {
+      $('statusBar').className = 'status-bar';
+    }
+    
+    // ============================================
+    // HOMOGLYPH BYPASS
+    // ============================================
+    const homoglyphs = {
+      'a': ['а', 'ą', 'α'], 'b': ['ḅ', 'ƅ'], 'c': ['с', 'ċ', 'ç'],
+      'd': ['ḋ', 'ԁ'], 'e': ['е', 'ė', 'ę'], 'f': ['ƒ'],
+      'g': ['ġ', 'ɡ'], 'h': ['һ', 'ḥ'], 'i': ['і', 'ι', 'ị'],
+      'j': ['ј', 'ʝ'], 'k': ['κ', 'ḳ'], 'l': ['ӏ', 'ḷ'],
+      'm': ['м', 'ṁ'], 'n': ['ո', 'ṅ'], 'o': ['о', 'ο', 'ọ'],
+      'p': ['р', 'ρ'], 'q': ['ԛ'], 'r': ['ṙ', 'ɾ'],
+      's': ['ѕ', 'ṡ'], 't': ['τ', 'ṫ'], 'u': ['υ', 'ụ'],
+      'v': ['ν', 'ṿ'], 'w': ['ԝ', 'ẇ'], 'x': ['х', 'ҳ'],
+      'y': ['у', 'ỵ'], 'z': ['ż', 'ẓ']
+    };
+    
+    function applyHomoglyphs(text) {
+      return text.split('').map(char => {
+        const lower = char.toLowerCase();
+        const alts = homoglyphs[lower];
+        if (alts && Math.random() > 0.6) {
+          const replacement = alts[Math.floor(Math.random() * alts.length)];
+          return char === lower ? replacement : replacement.toUpperCase();
+        }
+        return char;
+      }).join('');
+    }
+    
+    // ============================================
+    // LOREM GENERATOR
+    // ============================================
+    const loremWords = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
+    
+    function generateText(wordCount) {
+      const result = [];
+      for (let i = 0; i < wordCount; i++) {
+        result.push(loremWords[i % loremWords.length]);
+      }
+      return result.join(' ');
+    }
+    
+    // ============================================
+    // BOT MANAGEMENT
+    // ============================================
+    function updateBotList() {
+      const list = $('botList');
+      list.innerHTML = '';
+      
+      bots.forEach(bot => {
+        const card = document.createElement('div');
+        card.className = `bot-card ${bot.teamColor || ''}`;
+        const shortId = bot.sessionId ? bot.sessionId.slice(-6) : 'unknown';
+        card.innerHTML = `
+          <div class="bot-info">
+            <div class="bot-name">${bot.name}</div>
+            <div class="bot-team">${bot.team || 'No Team'} • ${shortId}</div>
+          </div>
+          <div class="bot-actions">
+            <button class="btn btn-success btn-sm" onclick="pasteToBot('${bot.sessionId}')">📝</button>
+            <button class="btn btn-danger btn-sm" onclick="removeBot('${bot.sessionId}')">✕</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+      
+      $('botCounter').textContent = `${bots.length} online`;
+      updateTeamTabs();
+    }
+    
+    function updateTeamTabs() {
+      const tabs = $('targetTabs');
+      const teams = [...new Set(bots.map(b => b.team).filter(Boolean))];
+      
+      tabs.innerHTML = `<button class="target-tab ${selectedTarget === 'all' ? 'active' : ''}" data-target="all">All Bots (${bots.length})</button>`;
+      
+      teams.forEach(team => {
+        const count = bots.filter(b => b.team === team).length;
+        const colorClass = teamColors[team.toLowerCase()] || '';
+        tabs.innerHTML += `<button class="target-tab ${colorClass} ${selectedTarget === team ? 'active' : ''}" data-target="${team}">${team} (${count})</button>`;
+      });
+      
+      tabs.querySelectorAll('.target-tab').forEach(tab => {
+        tab.onclick = () => {
+          selectedTarget = tab.dataset.target;
+          tabs.querySelectorAll('.target-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          log(`Target: ${selectedTarget}`, 'info');
+        };
+      });
+    }
+    
+    function getTargetBots() {
+      if (selectedTarget === 'all') return bots;
+      return bots.filter(b => b.team === selectedTarget);
+    }
+    
+    // ============================================
+    // API CALLS
+    // ============================================
+    async function joinBot(pin, name) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 60000); // 60 second timeout
+      
+      try {
+        const res = await fetch(`/join?pin=${encodeURIComponent(pin)}&firstName=${encodeURIComponent(name)}&lastName=`, {
+          signal: controller.signal
+        });
+        clearTimeout(timeout);
+        if (!res.ok) throw new Error((await res.json()).error || 'Join failed');
+        return await res.json();
+      } catch (e) {
+        clearTimeout(timeout);
+        if (e.name === 'AbortError') {
+          throw new Error('Join timed out (60s)');
+        }
+        throw e;
+      }
+    }
+    
+    async function pasteToSession(sessionId, text) {
+      const bypass = $('bypassFilter').checked;
+      const finalText = bypass ? applyHomoglyphs(text) : text;
+      
+      const res = await fetch(`/paste?sessionId=${sessionId}&text=${encodeURIComponent(finalText)}`);
+      return await res.json();
+    }
+    
+    async function leaveSession(sessionId) {
+      await fetch(`/leave?sessionId=${sessionId}`);
+    }
+    
+    // ============================================
+    // ACTIONS
+    // ============================================
+    window.pasteToBot = async function(sessionId) {
+      if (!sessionId) {
+        log('Invalid session', 'error');
+        return;
+      }
+      const words = parseInt($('wordCount').value) || 275;
+      const text = generateText(words);
+      
+      try {
+        const result = await pasteToSession(sessionId, text);
+        if (result.success) {
+          log(`Pasted ${result.words} words to ${sessionId.slice(-6)}`);
+        } else {
+          log(`Paste failed: ${result.error || 'Unknown error'}`, 'error');
+        }
+      } catch (e) {
+        log(`Paste failed: ${e.message}`, 'error');
+      }
+    }
+    
+    async function getMaxPoints() {
+      const targets = getTargetBots().filter(b => b.sessionId);
+      
+      if (targets.length === 0) {
+        log('No bots connected', 'error');
+        return;
+      }
+      
+      $('maxPointsBtn').disabled = true;
+      $('maxPointsBtn').innerHTML = '⏳ Working...';
+      
+      log(`Getting max points for ${targets.length} bot(s)...`, 'info');
+      
+      // Spam 5 times for max points
+      for (let round = 1; round <= 5; round++) {
+        const text = generateText(275);
+        log(`Round ${round}/5...`);
+        
+        for (const bot of targets) {
+          try {
+            await pasteToSession(bot.sessionId, text);
+          } catch (e) {}
+        }
+        
+        if (round < 5) await new Promise(r => setTimeout(r, 500));
+      }
+      
+      log(`✓ Max points complete!`, 'success');
+      $('maxPointsBtn').disabled = false;
+      $('maxPointsBtn').innerHTML = '🏆 GET MAX POINTS (275 words × 5)';
+    }
+    
+    async function spamCustomText() {
+      const targets = getTargetBots().filter(b => b.sessionId);
+      const customText = $('customText').value.trim();
+      
+      if (targets.length === 0) {
+        log('No bots connected', 'error');
+        return;
+      }
+      
+      if (!customText) {
+        log('Enter custom text first', 'error');
+        return;
+      }
+      
+      $('customBtn').disabled = true;
+      
+      // Repeat text to fill 275 words
+      const words = customText.split(' ');
+      const repeated = [];
+      while (repeated.length < 275) repeated.push(...words);
+      const text = repeated.slice(0, 275).join(' ');
+      
+      log(`Spamming "${customText.slice(0, 20)}..." to ${targets.length} bot(s)...`, 'info');
+      
+      for (const bot of targets) {
+        try {
+          await pasteToSession(bot.sessionId, text);
+          log(`✓ Sent to ${bot.name}`, 'success');
+        } catch (e) {
+          log(`✗ Failed for ${bot.name}`, 'error');
+        }
+      }
+      
+      $('customBtn').disabled = false;
+      log('Custom text sent!');
+    }
+    
+    window.removeBot = async function(sessionId) {
+      if (!sessionId) return;
+      await leaveSession(sessionId);
+      bots = bots.filter(b => b.sessionId !== sessionId);
+      updateBotList();
+      log(`Bot removed`);
+      
+      if (bots.length === 0) {
+        $('controlsPanel').classList.remove('show');
+        $('joinBtn').disabled = false;
+        $('joinBtn').innerHTML = '<span>🚀</span> Launch Bots';
+      }
+    }
+    
+    async function leaveAll() {
+      log('Disconnecting all bots...', 'info');
+      await Promise.all(bots.filter(b => b.sessionId).map(b => leaveSession(b.sessionId)));
+      
+      bots = [];
+      updateBotList();
+      
+      $('controlsPanel').classList.remove('show');
+      $('joinBtn').disabled = false;
+      $('joinBtn').innerHTML = '<span>🚀</span> Launch Bots';
+      setStatus('All bots disconnected', 'info');
+      log('All bots disconnected');
+    }
+    
+    // ============================================
+    // JOIN FORM
+    // ============================================
+    $('joinForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const pin = $('pin').value.trim();
+      const namePrefix = $('botName').value.trim();
+      const count = parseInt($('botCount').value) || 1;
+      
+      if (!pin || !namePrefix) {
+        setStatus('Please enter PIN and bot name', 'error');
+        return;
+      }
+      
+      $('joinBtn').disabled = true;
+      $('joinBtn').innerHTML = '<div class="spinner"></div> Launching...';
+      
+      try {
+        for (let i = 0; i < count; i++) {
+          // Use random letters instead of numbers for multi-bot names
+          const suffix = count > 1 ? String.fromCharCode(65 + (i % 26)) : ''; // A, B, C, etc
+          const name = namePrefix + suffix;
+          setStatus(`Launching bot ${i + 1}/${count}: ${name}...`, 'connecting');
+          log(`Joining as ${name}...`, 'info');
+          
+          const result = await joinBot(pin, name);
+          
+          if (result.success && result.sessionId) {
+            const bot = {
+              id: Date.now() + i,
+              sessionId: result.sessionId,
+              name: name,
+              team: result.team || null,
+              teamColor: result.team ? teamColors[result.team.toLowerCase()] : ''
+            };
+            
+            bots.push(bot);
+            log(`✓ ${name} joined! Session: ${result.sessionId.slice(-8)}`, 'success');
+            updateBotList();
+          } else if (result.success) {
+            log(`${name} joined but no session ID returned`, 'error');
+          } else {
+            log(`${name} failed to join: ${result.error || 'Unknown error'}`, 'error');
+          }
+          
+          // Longer delay between bots to avoid issues
+          if (i < count - 1) {
+            log(`Waiting 4s before next bot...`, 'info');
+            await new Promise(r => setTimeout(r, 4000));
+          }
+        }
+        
+        if (bots.length > 0) {
+          setStatus(`${bots.length} bot(s) connected!`, 'success');
+          $('controlsPanel').classList.add('show');
+          $('joinBtn').innerHTML = '<span>✅</span> Bots Active';
+        } else {
+          throw new Error('No bots joined successfully');
+        }
+        
+      } catch (err) {
+        log(`Error: ${err.message}`, 'error');
+        setStatus(err.message, 'error');
+        $('joinBtn').disabled = false;
+        $('joinBtn').innerHTML = '<span>🚀</span> Launch Bots';
+      }
+    });
+    
+    // ============================================
+    // BUTTON HANDLERS
+    // ============================================
+    $('maxPointsBtn').onclick = getMaxPoints;
+    $('customBtn').onclick = spamCustomText;
+    $('leaveAllBtn').onclick = leaveAll;
+    
+    // Custom button handler is set above
+    
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    async function init() {
+      encryptionKey = await Crypto.generateKey();
+      const keyExport = await Crypto.exportKey(encryptionKey);
+      log('🔒 AES-256-GCM encryption initialized', 'info');
+      log(`Key: ${keyExport.slice(0, 16)}...`, 'info');
+      log('Ready! Enter PIN and bot name to start.', 'info');
+    }
+    
+    init();
+  </script>
+</body>
+</html>

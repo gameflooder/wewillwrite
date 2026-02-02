@@ -1,0 +1,29 @@
+{
+  "host": "join.wewillwrite.com",
+  "origin": "https://join.wewillwrite.com",
+  "started": "2026-01-14T04:36:05.169Z",
+  "zipped": "2026-01-14T04:38:25.776Z",
+  "files": 15,
+  "httpRequests": 13,
+  "websocketMessages": 0,
+  "websocketConnections": [],
+  "notes": [
+    {
+      "time": "2026-01-14T04:36:05.169Z",
+      "msg": "CAPTURE started"
+    },
+    {
+      "time": "2026-01-14T04:36:05.170Z",
+      "msg": "Storage captured"
+    },
+    {
+      "time": "2026-01-14T04:36:05.171Z",
+      "msg": "Live capture active - use CAPTURE.watch() to see WS traffic"
+    },
+    {
+      "time": "2026-01-14T04:38:25.769Z",
+      "msg": "Storage captured"
+    }
+  ],
+  "errors": []
+}
